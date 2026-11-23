@@ -51,6 +51,7 @@ const FAQ = [
 export default function About() {
   const [ref, inView] = useInView();
   const [pillarsRef, pillarsInView] = useInView();
+  const [bodyRef, bodyInView] = useInView();
 
   return (
     <section className={styles.section} id="about">
@@ -76,7 +77,32 @@ export default function About() {
             digitale en combinant stratégie data-driven, créativité et expertise technique.
             Notre approche 360° garantit une cohérence parfaite entre tous vos canaux digitaux.
           </p>
+        </div>
 
+        <div
+          ref={pillarsRef}
+          className={`${styles.right} ${pillarsInView ? styles.pillarsVisible : ''}`}
+        >
+          {PILLARS.map((p, i) => (
+            <div
+              key={p.title}
+              className={styles.pillar}
+              style={{ transitionDelay: `${i * 0.12}s` }}
+            >
+              <div className={styles.pillarIcon}>{p.icon}</div>
+
+              <div>
+                <div className={styles.pillarTitle}>{p.title}</div>
+                <div className={styles.pillarDesc}>{p.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div
+          ref={bodyRef}
+          className={`${styles.left} ${bodyInView ? styles.visible : ''}`}
+        >
           <p className={styles.body}>
             À Casablanca comme dans tout le Maroc, nous accompagnons les entreprises qui cherchent une{' '}
             <Link to="/blogs/choisir-agence-communication-digitale-casablanca">agence de communication digitale</Link>{' '}
@@ -107,26 +133,6 @@ export default function About() {
               +212 660 385 276
             </a>
           </div>
-        </div>
-
-        <div
-          ref={pillarsRef}
-          className={`${styles.right} ${pillarsInView ? styles.pillarsVisible : ''}`}
-        >
-          {PILLARS.map((p, i) => (
-            <div
-              key={p.title}
-              className={styles.pillar}
-              style={{ transitionDelay: `${i * 0.12}s` }}
-            >
-              <div className={styles.pillarIcon}>{p.icon}</div>
-
-              <div>
-                <div className={styles.pillarTitle}>{p.title}</div>
-                <div className={styles.pillarDesc}>{p.desc}</div>
-              </div>
-            </div>
-          ))}
         </div>
 
       </div>

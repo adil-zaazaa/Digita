@@ -1,26 +1,26 @@
 .section {
-  padding: clamp(60px, 12vw, 120px) clamp(16px, 5vw, 5vw);
+  padding: clamp(60px, 10vw, 110px) clamp(16px, 5vw, 5vw);
   position: relative;
   background: linear-gradient(to bottom, transparent, rgba(124,92,252,0.04), transparent);
 }
 
 .inner {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 72px);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 5vw, 56px);
 }
 
 .left {
   min-width: 0;
+  max-width: 860px;
   opacity: 0;
-  transform: translateX(-30px);
+  transform: translateY(20px);
   transition: opacity 0.8s, transform 0.8s;
 }
 
-.left.visible { opacity: 1; transform: translateX(0); }
+.left.visible { opacity: 1; transform: translateY(0); }
 
 .eyebrow {
   display: inline-block;
@@ -67,30 +67,29 @@
 
 .contactItem:hover { color: var(--accent1); }
 
-/* === RIGHT / PILIERS === */
+/* === PILIERS : grille horizontale === */
 .right {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(10px, 2.5vw, 16px);
-  position: sticky;
-  top: 100px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
 }
 
 .pillar {
   display: flex;
-  gap: clamp(12px, 2.5vw, 16px);
+  flex-direction: column;
+  gap: 12px;
   align-items: flex-start;
-  padding: clamp(14px, 3vw, 20px) clamp(16px, 3.5vw, 24px);
+  padding: clamp(16px, 2.5vw, 24px);
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface);
   opacity: 0;
-  transform: translateX(30px);
+  transform: translateY(20px);
   transition: opacity 0.6s, transform 0.6s, border-color 0.3s;
 }
 
-.pillarsVisible .pillar { opacity: 1; transform: translateX(0); }
+.pillarsVisible .pillar { opacity: 1; transform: translateY(0); }
 
 .pillar:hover { border-color: rgba(124,92,252,0.3); }
 
@@ -99,50 +98,37 @@
 }
 
 .pillarIcon {
-  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
   flex-shrink: 0;
-  margin-top: 2px;
 }
 
 .pillarTitle {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
-  margin-bottom: clamp(3px, 1vw, 4px);
+  font-size: clamp(0.9rem, 2.2vw, 1rem);
+  margin-bottom: 4px;
 }
 
 .pillarDesc {
-  font-size: clamp(0.78rem, 2vw, 0.84rem);
+  font-size: clamp(0.8rem, 2vw, 0.86rem);
   color: var(--muted);
   line-height: 1.6;
 }
 
-/* === TABLETTE === */
-@media (max-width: 900px) {
-  .inner {
-    grid-template-columns: 1fr;
-    gap: clamp(36px, 7vw, 48px);
-  }
-  .section { padding: clamp(48px, 10vw, 80px) clamp(16px, 5vw, 5vw); }
-  .right { position: static; }
-  .left {
-    transform: translateY(20px);
-  }
-  .left.visible { transform: translateY(0); }
-  .pillar {
-    transform: translateY(20px);
-  }
-  .pillarsVisible .pillar { transform: translateY(0); }
+/* === TABLETTE : 2 colonnes === */
+@media (max-width: 1000px) {
+  .right { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { padding: clamp(48px, 9vw, 80px) clamp(16px, 5vw, 5vw); }
 }
 
-/* === MOBILE === */
-@media (max-width: 480px) {
-  .pillar { padding: 14px; gap: 10px; }
+/* === MOBILE : 1 colonne, icône à gauche === */
+@media (max-width: 560px) {
+  .right { grid-template-columns: 1fr; }
+  .pillar { flex-direction: row; gap: 12px; padding: 14px; }
+  .pillarIcon { margin-top: 2px; }
   .contactItem { font-size: 0.82rem; }
 }
 
-/* === ULTRA PETIT === */
 @media (max-width: 360px) {
   .title { font-size: 1.4rem; }
-  .pillar { flex-direction: column; gap: 8px; }
 }
